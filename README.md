@@ -30,6 +30,10 @@ $$
 
 Priors: $\mu \sim \mathcal{N}(20, 5^2)$ and $\lambda \sim \mathcal{N}(\log 8, 0.5^2)$, independent. The model is not conjugate, so the posterior is approximated numerically.
 
+Germination curves drawn from the prior, with the observed rates (black dots):
+
+![Germination curves drawn from the prior](images/prior_curves.png)
+
 ## What the notebook does
 
 | Section | Content |
@@ -43,7 +47,9 @@ Priors: $\mu \sim \mathcal{N}(20, 5^2)$ and $\lambda \sim \mathcal{N}(\log 8, 0.
 
 ## Main results
 
-Because all data lie on the rising side of the curve, the data pin down a combination of $\mu$ and $\sigma$ (a long diagonal ridge in the likelihood), not each one separately.
+Because all data lie on the rising side of the curve, the data pin down a combination of $\mu$ and $\sigma$ (a long diagonal ridge in the likelihood), not each one separately. The prior shortens the ridge and pulls the MAP (✕) below the ML estimate (★):
+
+![Likelihood and unnormalized posterior with the ML and MAP estimates](images/likelihood_posterior.png)
 
 | Estimate | $\mu$ (°C) | $\sigma$ (°C) |
 |---|---|---|
@@ -52,6 +58,14 @@ Because all data lie on the rising side of the curve, the data pin down a combin
 | Posterior mean ± sd (grid) | 28.8 ± 2.2 | 7.5 ± 1.3 |
 
 The grid and both Metropolis samplers agree within about 0.1 °C for $\mu$. The AI sampler, which uses a correlated proposal along the ridge, mixes better: bulk ESS for $\mu$ is about 5,160, against about 1,030 for our tuned sampler. R-hat ≈ 1 for all runs.
+
+Marginal posteriors from the four Metropolis chains (histograms) against the grid approximation (dashed line):
+
+![Marginal posteriors: Metropolis chains vs. grid](images/marginals_metropolis_vs_grid.png)
+
+Metropolis samples over the grid posterior (contours). The posterior is a tilted region along the ridge:
+
+![Metropolis samples over the posterior contours](images/samples_over_posterior.png)
 
 **Recommendation:** about 28 °C, with an expected germination of 87% (46% at the current 20 °C). This is an extrapolation beyond the tested range, so a second trial between 24 and 32 °C is advisable.
 
@@ -69,6 +83,7 @@ Run all cells from top to bottom; it takes about 10 seconds. The ArviZ diagnosti
 | File | Content |
 |---|---|
 | `germination.ipynb` | The full analysis, with code, plots and comments |
+| `images/` | Figures from the notebook used in this README |
 | `AI_CODE_CHANGES.md` | AI-assisted changes to the code during the final review |
 | `README.md` | This file |
 
